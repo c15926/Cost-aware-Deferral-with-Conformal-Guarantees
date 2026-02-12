@@ -1,0 +1,199 @@
+
+%% ============================================
+%% Experiment 1: Base Model Comprehensive Metrics
+%% ============================================
+
+%% Table 1: Dataset Statistics
+\begin{table}[htbp]
+\centering
+\caption{Dataset Statistics for Sepsis Prediction}
+\label{tab:dataset_stats}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Split} & \textbf{N Samples} & \textbf{N Positive} & \textbf{Prevalence (\%)} \\
+\midrule
+Id Test & 344 & 20 & 5.81 \\
+Ood Test & 431 & 31 & 7.19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 2: Discrimination Metrics
+\begin{table}[htbp]
+\centering
+\caption{Base Model Discrimination Metrics at 100\% Coverage}
+\label{tab:discrimination_metrics}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Split} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{Random AUROC} & \textbf{Random AUPRC} \\
+\midrule
+Id Test & 0.6978 & 0.1657 & 0.5000 & 0.0581 \\
+Ood Test & 0.7904 & 0.2081 & 0.5000 & 0.0719 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 3: Performance Metrics at Standard Thresholds
+\begin{table}[htbp]
+\centering
+\caption{Base Model Performance Metrics at Standard Thresholds (ID Test)}
+\label{tab:metrics_thresholds_id}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Threshold} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{PPV} & \textbf{NPV} & \textbf{F1} & \textbf{Accuracy} \\
+\midrule
+0.1 & 0.5500 & 0.8364 & 0.1719 & 0.9679 & 0.2619 & 0.8198 \\
+0.2 & 0.1500 & 0.9722 & 0.2500 & 0.9488 & 0.1875 & 0.9244 \\
+0.3 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.4 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.5 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.6 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.7 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.8 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+0.9 & 0.0000 & 1.0000 & 0.0000 & 0.9419 & 0.0000 & 0.9419 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 4: Performance Metrics at Standard Thresholds (OOD Test)
+\begin{table}[htbp]
+\centering
+\caption{Base Model Performance Metrics at Standard Thresholds (OOD Test)}
+\label{tab:metrics_thresholds_ood}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Threshold} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{PPV} & \textbf{NPV} & \textbf{F1} & \textbf{Accuracy} \\
+\midrule
+0.1 & 0.5484 & 0.8200 & 0.1910 & 0.9591 & 0.2833 & 0.8005 \\
+0.2 & 0.1290 & 0.9675 & 0.2353 & 0.9348 & 0.1667 & 0.9072 \\
+0.3 & 0.0000 & 0.9950 & 0.0000 & 0.9277 & 0.0000 & 0.9234 \\
+0.4 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+0.5 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+0.6 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+0.7 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+0.8 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+0.9 & 0.0000 & 1.0000 & 0.0000 & 0.9281 & 0.0000 & 0.9281 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 5: Optimal Threshold Analysis
+\begin{table}[htbp]
+\centering
+\caption{Optimal Threshold Selection Results}
+\label{tab:optimal_thresholds}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Split} & \textbf{Criterion} & \textbf{Threshold} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{F1} \\
+\midrule
+Id Test & Youden's J & 0.0987 & 0.6000 & 0.8272 & 0.2727 \\
+Id Test & 95\% Sens. & 0.0069 & 0.9500 & 0.1975 & 0.1271 \\
+Ood Test & Youden's J & 0.0606 & 0.8065 & 0.6975 & 0.2825 \\
+Ood Test & 95\% Sens. & 0.0213 & 0.9355 & 0.3900 & 0.1908 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 6: Model vs Trivial Baseline Comparison
+\begin{table}[htbp]
+\centering
+\caption{Model vs Trivial Baseline (Always Predict No Sepsis)}
+\label{tab:trivial_baseline}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Split} & \textbf{Model Error Rate} & \textbf{Trivial Baseline Error Rate} & \textbf{Improvement (pp)} \\
+\midrule
+Id Test & 0.0581 & 0.0581 & 0.00 \\
+Ood Test & 0.0719 & 0.0719 & -0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+%% ============================================
+%% Experiment 2: Cost Function Sensitivity Analysis
+%% ============================================
+
+%% Table 7: Expected Cost Comparison at Key Tau Values
+\begin{table}[htbp]
+\centering
+\caption{Expected Cost at Selected $\tau$ Values (Default Costs: $c_{FN}$=10, $c_{FP}$=1, $c_{DEF}$=2)}
+\label{tab:cost_landscape}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{$\tau$} & \multicolumn{2}{c}{\textbf{ID Test}} & \multicolumn{2}{c}{\textbf{OOD Test}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+& \textbf{Expected Cost} & \textbf{Coverage} & \textbf{Expected Cost} & \textbf{Coverage} \\
+\midrule
+0.50 & 0.5814 & 1.0000 & 0.7193 & 1.0000 \\
+0.60 & 0.5814 & 1.0000 & 0.7193 & 1.0000 \\
+0.70 & 0.5814 & 1.0000 & 0.7285 & 0.9954 \\
+0.80 & 0.5814 & 0.9709 & 0.6729 & 0.9536 \\
+0.85 & 0.5872 & 0.8953 & 0.6775 & 0.8817 \\
+0.90 & 0.6860 & 0.7878 & 0.7285 & 0.7749 \\
+0.95 & 1.0233 & 0.5756 & 0.9930 & 0.5731 \\
+\midrule
+\multicolumn{5}{l}{\textit{Trivial Baseline (Always Predict No Sepsis):}} \\
+Baseline & 0.5814 & 1.0000 & 0.7193 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 8: Cost Function Sensitivity Analysis
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity Analysis of Cost Weights}
+\label{tab:cost_sensitivity}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Configuration} & \textbf{$c_{FN}$:$c_{FP}$:$c_{DEF}$} & \textbf{Trivial Cost} & \textbf{Optimal $\tau$} & \textbf{Optimal Cost} & \textbf{Improv. (\%)} \\
+\midrule
+\multicolumn{6}{l}{\textit{ID Test Results:}} \\
+\midrule
+Original (10:1:2) & 10:1:2 & 0.5814 & 0.85 & 0.5872 & -1.00 \\
+High FN (20:1:2) & 20:1:2 & 1.1628 & 0.90 & 0.9477 & 18.50 \\
+Low FN (5:1:2) & 5:1:2 & 0.2907 & 0.50 & 0.2907 & 0.00 \\
+High FP (10:2:2) & 10:2:2 & 0.5814 & 0.85 & 0.5872 & -1.00 \\
+High Defer (10:1:4) & 10:1:4 & 0.5814 & 0.50 & 0.5814 & 0.00 \\
+Low Defer (10:1:1) & 10:1:1 & 0.5814 & 0.90 & 0.4738 & 18.50 \\
+Balanced (5:1:1) & 5:1:1 & 0.2907 & 0.85 & 0.2936 & -1.00 \\
+Clinical High (50:1:5) & 50:1:5 & 2.9070 & 0.90 & 2.3692 & 18.50 \\
+Equal (1:1:1) & 1:1:1 & 0.0581 & 0.50 & 0.0581 & 0.00 \\
+\midrule
+\multicolumn{6}{l}{\textit{OOD Test Results:}} \\
+\midrule
+Original (10:1:2) & 10:1:2 & 0.7193 & 0.85 & 0.6775 & 5.81 \\
+High FN (20:1:2) & 20:1:2 & 1.4385 & 0.90 & 1.0070 & 30.00 \\
+Low FN (5:1:2) & 5:1:2 & 0.3596 & 0.50 & 0.3596 & -0.00 \\
+High FP (10:2:2) & 10:2:2 & 0.7193 & 0.85 & 0.6775 & 5.81 \\
+High Defer (10:1:4) & 10:1:4 & 0.7193 & 0.50 & 0.7193 & -0.00 \\
+Low Defer (10:1:1) & 10:1:1 & 0.7193 & 0.90 & 0.5035 & 30.00 \\
+Balanced (5:1:1) & 5:1:1 & 0.3596 & 0.85 & 0.3387 & 5.81 \\
+Clinical High (50:1:5) & 50:1:5 & 3.5963 & 0.90 & 2.5174 & 30.00 \\
+Equal (1:1:1) & 1:1:1 & 0.0719 & 0.50 & 0.0719 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+%% Table 9: Tau=0.8 Robustness Analysis
+\begin{table}[htbp]
+\centering
+\caption{Robustness Analysis of $\tau=0.8$ Selection}
+\label{tab:tau_robustness}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Split} & \textbf{Optimal $\tau$} & \textbf{Optimal Cost} & \textbf{$\tau$=0.8 Cost} & \textbf{$\tau$=0.8 Coverage} & \textbf{Cost Diff (\%)} & \textbf{In 5\% Range?} \\
+\midrule
+Id Test & 0.84 & 0.5581 & 0.5814 & 0.9709 & 4.17 & No \\
+Ood Test & 0.81 & 0.6450 & 0.6729 & 0.9536 & 4.32 & No \\
+\bottomrule
+\end{tabular}
+\end{table}

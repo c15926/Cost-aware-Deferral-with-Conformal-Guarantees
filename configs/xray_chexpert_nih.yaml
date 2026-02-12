@@ -1,0 +1,37 @@
+
+task_name: xray_chexpert_nih
+seed: 42
+device: auto
+
+data:
+  train_csv: data/xray/chexpert_train_abs.csv
+  calib_csv: data/xray/chexpert_calib_abs.csv
+  id_test_csv: data/xray/chexpert_valid_abs.csv
+  ood_test_csv: data/xray/nih14_ood_test.csv
+  labels: [Atelectasis, Cardiomegaly, Consolidation, Edema, Pleural_Effusion]
+  uncertainty_policy: ignore
+
+model:
+  type: densenet121
+  img_size: 320
+  hidden_dim: 512
+
+train:
+  epochs: 3
+  batch_size: 32
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+
+calibration:
+  temperature_scaling: true
+
+conformal:
+  alpha: 0.1
+
+triage:
+  uncertainty: maxprob
+  tau_grid: [0.6, 0.7, 0.8, 0.9]
+  costs: {fn: 8.0, fp: 1.0, defer: 2.0}
+
+metrics:
+  target_sensitivity: 0.9

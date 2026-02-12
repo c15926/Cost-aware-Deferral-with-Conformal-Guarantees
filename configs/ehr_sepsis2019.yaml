@@ -1,0 +1,42 @@
+
+task_name: ehr_sepsis2019
+seed: 42
+device: auto
+
+data:
+  train_csv: data/ehr/sepsis2019_train.csv
+  calib_csv: data/ehr/sepsis2019_calib.csv
+  id_test_csv: data/ehr/sepsis2019_id_test.csv
+  ood_test_csv: data/ehr/sepsis2019_ood_test.csv
+  label_col: label
+  feature_cols: [
+    HR, O2Sat, SBP, MAP, DBP, Resp, Temp, FiO2, Potassium, Chloride,
+    Glucose, Calcium, WBC, Platelets, Hct, Hgb, PaCO2, pH, BUN, Creatinine,
+    Lactate, Bilirubin_direct, Bilirubin_total, AST, Alkalinephos, SaO2, EtCO2
+  ]
+  categorical_cols: []
+
+model:
+  type: mlp
+  hidden_dims: [256, 128]
+  dropout: 0.1
+
+train:
+  epochs: 10
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+calibration:
+  temperature_scaling: true
+
+conformal:
+  alphas: [0.05, 0.1, 0.15, 0.2]
+
+triage:
+  uncertainty: maxprob
+  tau_grid: [0.6, 0.7, 0.8, 0.85, 0.9, 0.95]
+  costs: {fn: 10.0, fp: 1.0, defer: 2.0}
+
+metrics:
+  target_sensitivity: 0.95

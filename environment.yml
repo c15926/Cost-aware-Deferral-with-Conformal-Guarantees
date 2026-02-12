@@ -1,0 +1,22 @@
+
+name: conformal-triage-public
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - scikit-learn
+  - xgboost
+  - pytorch
+  - torchvision
+  - torchaudio
+  - matplotlib
+  - pyyaml
+  - tqdm
+  - pillow
+  - pip:
+      - torchmetrics
+      - einops
